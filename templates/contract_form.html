@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Smart UGC Contract Generator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-10 font-sans">
+  <div class="max-w-2xl mx-auto bg-white p-8 rounded shadow">
+    <h2 class="text-2xl font-bold mb-6 text-center">🤖 Smart UGC Contract Generator</h2>
+    
+    <form method="POST" action="/contract" class="space-y-4">
+
+      <input type="text" name="creator_name" placeholder="Creator Name" class="w-full border px-3 py-2 rounded" required>
+      <input type="text" name="brand_name" placeholder="Brand Name" class="w-full border px-3 py-2 rounded" required>
+
+      <select name="platform" class="w-full border px-3 py-2 rounded" required>
+        <option value="">-- Select Platform --</option>
+        <option>Instagram</option>
+        <option>YouTube</option>
+        <option>TikTok</option>
+        <option>Blog/Website</option>
+        <option>Multiple Platforms</option>
+      </select>
+
+      <h3 class="font-semibold mb-2">Deliverables:</h3>
+      <div class="space-y-3 border p-4 rounded bg-gray-50">
+        <div class="flex items-center gap-4">
+          <label class="flex items-center gap-2">
+            <input type="checkbox" name="deliverables" value="Reels" onchange="toggleInput('reels_count')">
+            Reels
+          </label>
+          <input type="number" name="reels_count" id="reels_count" placeholder="How many?" class="hidden border px-3 py-1 rounded w-40" min="1">
+        </div>
+
+        <div class="flex items-center gap-4">
+          <label class="flex items-center gap-2">
+            <input type="checkbox" name="deliverables" value="Stories" onchange="toggleInput('stories_count')">
+            Stories
+          </label>
+          <input type="number" name="stories_count" id="stories_count" placeholder="How many?" class="hidden border px-3 py-1 rounded w-40" min="1">
+        </div>
+
+        <div class="flex items-center gap-4">
+          <label class="flex items-center gap-2">
+            <input type="checkbox" name="deliverables" value="Static Posts" onchange="toggleInput('posts_count')">
+            Static Posts
+          </label>
+          <input type="number" name="posts_count" id="posts_count" placeholder="How many?" class="hidden border px-3 py-1 rounded w-40" min="1">
+        </div>
+      </div>
+
+      <select name="collab_type" class="w-full border px-3 py-2 rounded" required>
+        <option value="">-- Collaboration Type --</option>
+        <option value="Paid">Paid</option>
+        <option value="Gifted">Gifted</option>
+      </select>
+
+      <input type="text" name="payment" placeholder="Payment Amount (₹ or $)" class="w-full border px-3 py-2 rounded">
+
+      <select name="timeline" class="w-full border px-3 py-2 rounded" required>
+        <option value="">-- Timeline --</option>
+        <option>Within 7 days</option>
+        <option>Within 14 days</option>
+        <option>Within 30 days</option>
+        <option>Custom (add below)</option>
+      </select>
+
+      <textarea name="custom_clause" placeholder="Any custom clause? (Optional)" class="w-full border px-3 py-2 rounded"></textarea>
+
+      <button type="submit" class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700">
+        Generate Contract
+      </button>
+    </form>
+  </div>
+
+  <script>
+    function toggleInput(id) {
+      const input = document.getElementById(id);
+      input.classList.toggle('hidden');
+      if (input.classList.contains('hidden')) input.value = '';
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contract Preview - PichMate.AI</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f9f9f9;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: #fff;
+            padding: 30px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            overflow-x: auto;
+            white-space: pre-wrap; /* preserves formatting */
+            word-wrap: break-word; /* breaks long lines */
+        }
+
+        pre {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+        }
+
+        .download-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: #007bff;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .download-btn:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Contract Preview - PichMate.AI</h2>
+
+        <form action="/download_contract_pdf" method="POST">
+            <textarea name="contract_text" style="display:none">{{ contract_text }}</textarea>
+            <pre>{{ contract_text }}</pre>
+
+            <button type="submit" class="download-btn">Download as PDF</button>
+        </form>
+    </div>
+
+</body>
+</html>

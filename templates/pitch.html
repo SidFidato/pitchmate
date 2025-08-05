@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Create Pitch - PitchMate.AI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 p-10 font-sans">
+  <div class="max-w-2xl mx-auto bg-white p-8 rounded shadow">
+    <h2 class="text-2xl font-bold mb-6 text-center">🎯 Generate Your Brand Pitch</h2>
+    <form method="POST" class="space-y-4">
+      
+      <div>
+        <label class="block font-medium">Your Name:</label>
+        <input type="text" name="your_name" class="w-full border rounded px-3 py-2" required />
+      </div>
+
+      <div>
+        <label class="block font-medium">Your Company (optional):</label>
+        <input type="text" name="your_company" class="w-full border rounded px-3 py-2" />
+      </div>
+
+      <div>
+        <label class="block font-medium">Your Position:</label>
+        <select id="positionSelect" name="your_position" onchange="toggleCustomInput()" class="w-full border rounded px-3 py-2" required>
+          <option value="">-- Select your role --</option>
+        <option value="UGC Creator">UGC Creator</option>
+        <option value="Content Creator">Content Creator</option>
+        <option value="Lifestyle Content Creator">Lifestyle Content Creator</option>
+        <option value="Beauty Content Creator">Beauty Content Creator</option>
+        <option value="Fashion Influencer">Fashion Influencer</option>
+        <option value="Travel Creator">Travel Creator</option>
+        <option value="Fitness Influencer">Fitness Influencer</option>
+        <option value="Tech Content Creator">Tech Content Creator</option>
+        <option value="Parenting or Mom Creator">Parenting or Mom Creator</option>
+        <option value="Food & Recipe Creator">Food & Recipe Creator</option>
+        <option value="Sustainable Fashion UGC Creator">Sustainable Fashion UGC Creator</option>
+        <option value="Men’s Grooming Content Creator">Men’s Grooming Content Creator</option>
+        <option value="Pet Niche UGC Creator">Pet Niche UGC Creator</option>
+        <option value="Health & Wellness Micro-Influencer">Health & Wellness Micro-Influencer</option>
+        <option value="Comedy Sketch UGC Artist">Comedy Sketch UGC Artist</option>
+        <option value="Gen Z Fashion Creator">Gen Z Fashion Creator</option>
+        <option value="Minimalist Product Reviewer">Minimalist Product Reviewer</option>
+        <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <div id="customPositionWrapper" style="display:none;">
+        <label class="block font-medium mt-2">Enter Your Custom Role:</label>
+        <input type="text" name="custom_position" id="customPositionInput" class="w-full border rounded px-3 py-2" />
+      </div>
+
+      <div>
+        <label class="block font-medium">Your Contact Info (email or IG):</label>
+        <input type="text" name="your_contact" class="w-full border rounded px-3 py-2" required />
+      </div>
+
+      <div class="mt-6">
+        <label class="block font-medium">
+  Your Social Stats <span class="text-sm text-gray-500 font-normal">(Fill only the platforms you're active on. Leave blank if not applicable.)</span>
+</label>
+         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <!-- Instagram -->
+    <div>
+      <label for="instagram_followers" class="block text-sm font-medium">Instagram Followers:</label>
+      <input type="number" name="instagram_followers" id="instagram_followers" class="w-full border rounded px-3 py-2 mt-1" min="0">
+    </div>
+
+    <!-- YouTube -->
+    <div>
+      <label for="youtube_subs" class="block text-sm font-medium">YouTube Subscribers:</label>
+      <input type="number" name="youtube_subs" id="youtube_subs" class="w-full border rounded px-3 py-2 mt-1" min="0">
+    </div>
+
+    <!-- TikTok -->
+    <div>
+      <label for="tiktok_followers" class="block text-sm font-medium">TikTok Followers:</label>
+      <input type="number" name="tiktok_followers" id="tiktok_followers" class="w-full border rounded px-3 py-2 mt-1" min="0">
+    </div>
+
+    <!-- Other -->
+    <div>
+      <label for="other_platform" class="block text-sm font-medium">Other Platform (if any):</label>
+      <input type="text" name="other_platform" id="other_platform" placeholder="LinkedIn, Threads etc." class="w-full border rounded px-3 py-2 mt-1">
+      <input type="number" name="other_followers" id="other_followers" placeholder="Followers/Subs" class="w-full border rounded px-3 py-2 mt-1 mt-2" min="0">
+    </div>
+  </div>
+</div>
+
+      <div class="mt-6">
+        <label class="block font-medium text-sm mb-1">Are you pitching for a paid collaboration?</label>
+        <select id="collab_type" name="collab_type" onchange="toggleERSection()" class="w-full border rounded p-2">
+          <option value="paid">Yes (Paid Collaboration)</option>
+          <option value="gifted">No (Gifted / Unpaid)</option>
+        </select>
+      </div>
+
+      <!-- Engagement Rate Section -->
+      <div id="er_section" class="mt-6">
+        <label class="block font-medium text-sm mb-1">Do you know your engagement rate?</label>
+        <select id="er_known" name="er_known" onchange="handleERChoice()" class="w-full border rounded p-2">
+          <option value="yes">Yes, I know it</option>
+          <option value="default">No, use 3% default</option>
+          <option value="calculate">No, I want to calculate it</option>
+        </select>
+
+        <div id="manual_er" class="mt-4">
+          <label class="block text-sm">Enter your Engagement Rate (%)</label>
+          <input type="text" name="engagement_rate" class="w-full border rounded p-2" placeholder="e.g. 2.7" />
+        </div>
+      </div>
+
+      <div>
+        <label class="block font-medium">Brand Name:</label>
+        <input type="text" name="brand" class="w-full border rounded px-3 py-2" required />
+      </div>
+
+     <div>
+    <label class="block font-medium mb-1">Select Your Niche(s):</label>
+
+    <div class="grid grid-cols-2 gap-2">
+        {% for option in [
+            "Fashion", "Skincare", "Makeup", "Haircare", "Lifestyle",
+            "Fitness", "Mental Wellness", "Tech", "Travel", "Food & Recipes",
+            "Parenting", "Finance", "Education", "Pet Niche", "Gaming",
+            "Sustainability", "Home & DIY", "Luxury", "Other"
+        ] %}
+        <label class="flex items-center space-x-2">
+            <input type="checkbox" name="niche" value="{{ option }}" onchange="updateSelectedNiches()">
+            <span>{{ option }}</span>
+        </label>
+        {% endfor %}
+    </div>
+
+    <div id="customNicheWrapper" class="mt-2 hidden">
+        <label class="block font-medium">Enter Custom Niche:</label>
+        <input type="text" name="custom_niche" id="customNicheInput" class="w-full border rounded px-3 py-2 mt-1">
+    </div>
+</div>
+
+<!-- Live Preview Section -->
+<div class="mt-4">
+    <label class="block font-medium mb-1">Selected Niches:</label>
+    <div id="selectedNiches" class="border rounded p-2 text-gray-700 bg-gray-50 min-h-[40px]">
+        <em>No niche selected yet</em>
+    </div>
+</div>
+
+
+
+      <div class="mb-4">
+        <label for="tone" class="block font-medium mb-1">Preferred Tone:</label>
+        <select name="tone" id="tone" class="w-full border rounded px-3 py-2" required onchange="showToneExample()">
+          <option value="">-- Select Tone --</option>
+          <option value="Professional">Professional</option>
+          <option value="Friendly">Friendly</option>
+          <option value="Confident">Confident</option>
+          <option value="Casual">Casual</option>
+          <option value="Witty">Witty</option>
+          <option value="Minimal">Minimal</option>
+          <option value="Inspiring">Inspiring</option>
+        </select>
+        <div id="toneExample" class="mt-2 text-sm text-gray-600 italic hidden"></div>
+      </div>
+
+      <button type="submit" class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700">Generate Pitch</button>
+    </form>
+	<div class="text-center mt-6">
+  <a href="/contract" class="text-blue-600 hover:underline">Need a UGC Contract instead?</a>
+</div>
+
+  </div>
+
+  <!-- JS Section -->
+  <script>
+    function toggleCustomInput() {
+      const select = document.getElementById("positionSelect");
+      const wrapper = document.getElementById("customPositionWrapper");
+      if (select.value === "Other") {
+        wrapper.style.display = "block";
+      } else {
+        wrapper.style.display = "none";
+      }
+    }
+
+    function updateSelectedNiches() {
+      const checkboxes = document.querySelectorAll('input[name="niche"]:checked');
+      const selectedNichesDiv = document.getElementById('selectedNiches');
+      const customWrapper = document.getElementById('customNicheWrapper');
+      const customInput = document.getElementById('customNicheInput');
+
+      let values = [];
+      let showCustom = false;
+
+      checkboxes.forEach(cb => {
+        if (cb.value === "Other") {
+          showCustom = true;
+        } else {
+          values.push(cb.value);
+        }
+      });
+
+      if (showCustom) {
+        customWrapper.classList.remove("hidden");
+        customInput.setAttribute("required", "required");
+      } else {
+        customWrapper.classList.add("hidden");
+        customInput.removeAttribute("required");
+      }
+
+      const customVal = customInput.value.trim();
+      if (showCustom && customVal) values.push(customVal);
+
+      selectedNichesDiv.innerHTML = values.length ? values.join(", ") : "<em>No niche selected yet</em>";
+    }
+
+    function showToneExample() {
+      const tone = document.getElementById("tone").value;
+      const exampleDiv = document.getElementById("toneExample");
+      const examples = {
+        "Professional": "Example: I would be honored to collaborate with your esteemed brand.",
+        "Friendly": "Example: Hey there! I’d love to work with your amazing team.",
+        "Confident": "Example: I know my content will drive results for your next campaign.",
+        "Casual": "Example: Super pumped about the idea of teaming up with you!",
+        "Witty": "Example: Let’s make content so good, it trends itself. 😎",
+        "Minimal": "Example: I'd love to collaborate. Attaching details.",
+        "Inspiring": "Example: I believe our collab can genuinely uplift others."
+      };
+
+      if (examples[tone]) {
+        exampleDiv.textContent = examples[tone];
+        exampleDiv.classList.remove("hidden");
+      } else {
+        exampleDiv.classList.add("hidden");
+      }
+    }
+
+    function toggleERSection() {
+      const collabType = document.getElementById("collab_type").value;
+      const erSection = document.getElementById("er_section");
+
+      if (collabType === "paid") {
+        erSection.style.display = "block";
+      } else {
+        erSection.style.display = "none";
+        document.querySelector('input[name="engagement_rate"]').value = "";
+      }
+    }
+
+    function handleERChoice() {
+      const choice = document.getElementById("er_known").value;
+      const manual = document.getElementById("manual_er");
+
+      if (choice === "yes") {
+        manual.style.display = "block";
+      } else if (choice === "default") {
+        manual.style.display = "none";
+        document.querySelector('input[name="engagement_rate"]').value = "3.0";
+      } else if (choice === "calculate") {
+        manual.style.display = "none";
+        const likes = document.getElementById("likes")?.value || 0;
+        const comments = document.getElementById("comments")?.value || 0;
+        const followers = document.getElementById("followers")?.value || 1;
+        const url = `/static/calculator.html?likes=${likes}&comments=${comments}&followers=${followers}`;
+        window.open(url, '_blank');
+		// ✅ Reset dropdown to "yes"
+    document.getElementById("er_known").value = "yes";
+
+    // ✅ Show the input field
+    manual.style.display = "block";
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      toggleERSection();
+      handleERChoice();
+    });
+  </script>
+</body>
+</html>

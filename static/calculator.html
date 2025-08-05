@@ -1,0 +1,41 @@
+<!-- static/calculator.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Engagement Rate Calculator</title>
+  <style>
+    body { font-family: sans-serif; padding: 2rem; background: #f7f7f7; }
+    .container { background: white; padding: 1.5rem; border-radius: 8px; max-width: 500px; margin: auto; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    input, button { padding: 10px; margin: 6px 0; width: 100%; }
+    button { background-color: #2563eb; color: white; border: none; border-radius: 4px; cursor: pointer; }
+    button:hover { background-color: #1e40af; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>💡 ER Calculator</h2>
+    <p>Fill in your average Likes, Comments, and Follower count:</p>
+
+    <input type="number" id="likes" placeholder="Average Likes">
+    <input type="number" id="comments" placeholder="Average Comments">
+    <input type="number" id="followers" placeholder="Follower Count">
+
+    <button onclick="calculateER()">Calculate Engagement Rate</button>
+
+    <p id="result" style="margin-top: 1rem; font-weight: bold;"></p>
+  </div>
+
+  <script>
+    function calculateER() {
+      const likes = parseFloat(document.getElementById("likes").value || 0);
+      const comments = parseFloat(document.getElementById("comments").value || 0);
+      const followers = parseFloat(document.getElementById("followers").value || 1);
+      const er = ((likes + comments) / followers) * 100;
+      const fixed = er.toFixed(2);
+
+      document.getElementById("result").innerText = `Your Engagement Rate is: ${fixed}%`;
+    }
+  </script>
+</body>
+</html>
